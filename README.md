@@ -284,6 +284,30 @@ For bugs and feature requests, please create an issue:
 
 [Report an Issue](https://github.com/niravsutariya/watermark-jimp/issues)
 
+## Automated releases
+
+Pushes to `master` run tests and semantic-release. Release-worthy commits automatically
+create a version tag, a GitHub Release with release notes, and publish to npm.
+Pull requests run tests only.
+
+Use Conventional Commits: `fix: ...` publishes a patch, `feat: ...` a minor release,
+and a `BREAKING CHANGE:` commit footer a major release. `docs:` and `chore:` alone
+do not publish. For squash merges, use this format in the final squash commit.
+Do not manually bump `package.json` or create release tags: semantic-release sets
+the published version from Git tags; the repository's package version stays unchanged.
+
+Before the first automated publish, configure a GitHub Actions trusted publisher
+in the npm settings for `watermark-jimp`:
+
+- Organization or user: `niravsutariya`
+- Repository: `watermark-jimp`
+- Workflow filename: `release.yml`
+- Environment: leave blank
+
+See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
+No `NPM_TOKEN` secret is required. GitHub supplies `GITHUB_TOKEN` automatically.
+The existing `v1.0.1` tag is the release baseline and must remain available.
+
 ## Support the Project
 
 If you find `watermark-jimp` useful, consider supporting its development.
@@ -305,4 +329,3 @@ Copyright © 2023 Nirav Sutariya.
 ---
 
 **Made with ❤️ by [Nirav Sutariya](https://github.com/niravsutariya)**
-
