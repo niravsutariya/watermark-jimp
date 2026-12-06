@@ -4,6 +4,7 @@
 
 [![npm version](https://img.shields.io/npm/v/watermark-jimp.svg)](https://www.npmjs.com/package/watermark-jimp)
 [![npm downloads](https://img.shields.io/npm/dm/watermark-jimp.svg)](https://www.npmjs.com/package/watermark-jimp)
+[![Socket Badge](https://badge.socket.dev/npm/package/watermark-jimp/2.0.0)](https://badge.socket.dev/npm/package/watermark-jimp/2.0.0)
 [![GitHub stars](https://img.shields.io/github/stars/niravsutariya/watermark-jimp?style=social)](https://github.com/niravsutariya/watermark-jimp/stargazers)
 [![GitHub issues](https://img.shields.io/github/issues/niravsutariya/watermark-jimp.svg)](https://github.com/niravsutariya/watermark-jimp/issues)
 [![Sponsor](https://img.shields.io/badge/Sponsor-Nirav%20Sutariya-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/niravsutariya)
