@@ -1,0 +1,46 @@
+name: Deploy documentation to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Prepare documentation
+        run: |
+          mkdir -p _docs
+          printf '%s\n' '---' 'layout: default' 'title: watermark-jimp' '---' > _docs/index.md
+          cat README.md >> _docs/index.md
+          cp LICENSE _docs/LICENSE
+          printf '%s\n' 'theme: jekyll-theme-minimal' > _docs/_config.yml
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./_docs
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
