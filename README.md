@@ -265,8 +265,13 @@ try {
 
 ## Requirements
 
-- Node.js
+- Node.js 22 or newer
 - Jimp (installed automatically as a package dependency)
+
+Options must use a ratio greater than 0 and at most 1, opacity from 0 to 1,
+one of the listed positions, and a non-empty destination path. Text colors use
+six-digit hex notation (for example, `#ffffff`). Invalid options reject the
+returned promise. Both methods apply defaults when options are omitted.
 
 ## Contributing
 

@@ -1,7 +1,7 @@
 {
   "name": "watermark-jimp",
   "version": "1.0.1",
-  "description": "This package use for add watermark on image with image or text watermark.",
+  "description": "Add image and text watermarks to images using Jimp.",
   "main": "index.js",
   "scripts": {
     "test": "node index.test.js"
@@ -26,9 +26,15 @@
   },
   "homepage": "https://github.com/niravsutariya/watermark-jimp#readme",
   "dependencies": {
-    "jimp": ""
+    "jimp": "^2.3.0"
   },
   "devDependencies": {
     "semantic-release": "^25.0.9"
-  }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "index.js"
+  ]
 }
