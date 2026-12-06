@@ -27,5 +27,8 @@
   "homepage": "https://github.com/niravsutariya/watermark-jimp#readme",
   "dependencies": {
     "jimp": ""
+  },
+  "devDependencies": {
+    "semantic-release": "^25.0.9"
   }
 }
